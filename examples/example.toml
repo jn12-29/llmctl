@@ -1,0 +1,33 @@
+# All paths are relative to this file. Use forward slashes on Windows.
+[downloads]
+mirror = "hf"
+
+[services.chat]
+engine = "llama.cpp"
+runtime = "runtimes/llama.cpp"
+model = "models/chat.gguf"
+port = 9000
+context = 8192
+args = ["--parallel", "1"]
+
+# Optional API key file and SSH config alias.
+# key = ".secrets/chat.key"
+# ssh_host = "lab"
+# lan = { interface = "Ethernet", rule = "Local-Chat-API" }
+
+[services.chat.profiles.long]
+context = 32768
+
+# Enable ssh_host above before adding this profile.
+# [services.chat.profiles.remote]
+# tunnel = true
+
+# A Basalt deployment uses its native JSON config.
+# [services.moe]
+# engine = "basalt"
+# runtime = "runtimes/basalt"
+# config = "basalt_config.json"
+
+[tasks.gpu]
+description = "Inspect NVIDIA GPU utilization"
+command = ["nvidia-smi"]
